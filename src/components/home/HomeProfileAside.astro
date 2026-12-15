@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+
+import icon from "../../assets/img/yasako.webp";
+---
+
+<aside>
+  <Image src={icon} alt="アイコン画像" class="icon" />
+  <p class="name">yasako</p>
+  <ul class="list">
+    <li>東京科学大学情報通信系2年</li>
+    <li>デジタル創作同好会traP</li>
+    <li>工大祭実行委員会</li>
+  </ul>
+  <ul class="list">
+    <li>
+      GitHub:{" "}
+      <a href="https://github.com/yas-ako" target="_blank">
+        yas-ako
+      </a>
+    </li>
+    <li>
+      X:{" "}
+      <a href="https://x.com/yas__ako" target="_blank">
+        yas__ako
+      </a>
+    </li>
+  </ul>
+</aside>
+
+<style>
+  aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    gap: 1rem;
+    margin-block: auto;
+    padding-block: 5rem;
+    padding-left: 5rem;
+    padding-right: 2.5rem;
+  }
+
+  .icon {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .name {
+    text-align: center;
+    font-size: 4rem;
+  }
+
+  .list {
+    list-style: none;
+    text-align: center;
+  }
+</style>

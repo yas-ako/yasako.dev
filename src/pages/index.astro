@@ -1,7 +1,46 @@
 ---
+import HomeGridSection from "../components/home/HomeGridSection.astro";
+import HomeProfileAside from "../components/home/HomeProfileAside.astro";
 import BaseLayout from "../layout/BaseLayout.astro";
 ---
 
 <BaseLayout>
-  /index
+  <!-- ここにもプロフィールを入れる予定 -->
+  <div class="container">
+    <div class="profile">
+      <HomeProfileAside />
+    </div>
+    <div class="contents">
+      <HomeGridSection></HomeGridSection>
+      <HomeGridSection></HomeGridSection>
+      <HomeGridSection></HomeGridSection>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  :global(html) {
+    scroll-snap-type: block mandatory;
+    scroll-padding-block-start: var(--page-top-gap);
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 768px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+
+  .profile {
+    align-self: start;
+    height: calc(100svh - var(--page-top-gap));
+    scroll-snap-align: start;
+
+    @media (min-width: 768px) {
+      position: sticky;
+      inset-block-start: var(--page-top-gap);
+    }
+  }
+</style>

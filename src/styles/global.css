@@ -7,6 +7,7 @@
   --color-background: #1f2633;
   --color-foreground: #eeeeee;
   --font-sans: "Mona Sans", "IBM Plex Sans JP", sans-serif;
+  --page-top-gap: 3rem;
 }
 
 :focus-visible {
@@ -19,9 +20,22 @@ html {
   color: var(--color-foreground);
   font-family: var(--font-sans);
   font-weight: 200;
+  overscroll-behavior-y: none;
 }
 
 ::selection {
   background-color: var(--color-foreground);
   color: var(--color-background);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 1px;
+}
+
+a:any-link:hover {
+  text-decoration-thickness: 2px;
 }
