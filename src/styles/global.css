@@ -1,0 +1,27 @@
+@import "ress/dist/ress.min.css" layer(reset);
+
+@import "@fontsource/mona-sans/latin-200.css";
+@import "@fontsource/ibm-plex-sans-jp/200.css";
+
+:root {
+  --color-background: #1f2633;
+  --color-foreground: #eeeeee;
+  --font-sans: "Mona Sans", "IBM Plex Sans JP", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-weight: 200;
+}
+
+::selection {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
