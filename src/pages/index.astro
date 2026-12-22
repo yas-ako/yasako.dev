@@ -19,11 +19,6 @@ import BaseLayout from "../layout/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  :global(html) {
-    scroll-snap-type: block mandatory;
-    scroll-padding-block-start: var(--page-top-gap);
-  }
-
   .container {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -36,7 +31,6 @@ import BaseLayout from "../layout/BaseLayout.astro";
   .profile {
     align-self: start;
     height: calc(100svh - var(--page-top-gap));
-    scroll-snap-align: start;
 
     @media (min-width: 768px) {
       position: sticky;
