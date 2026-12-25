@@ -25,12 +25,18 @@ import "../styles/global.css";
 
 <style>
   .container {
+    --header-size: 10.25rem;
+
     max-width: 1440px;
     margin: auto;
     position: relative;
+
+    @media (min-width: 768px) {
+      --header-size: 6.25rem;
+    }
   }
 
   main {
-    margin-block-start: var(--page-top-gap);
+    padding-block-start: var(--header-size);
   }
 </style>

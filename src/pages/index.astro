@@ -5,36 +5,42 @@ import BaseLayout from "../layout/BaseLayout.astro";
 ---
 
 <BaseLayout>
-  <!-- ここにもプロフィールを入れる予定 -->
-  <div class="container">
+  <div class="layout">
     <div class="profile">
       <HomeProfileAside />
     </div>
     <div class="contents">
-      <HomeGridSection></HomeGridSection>
-      <HomeGridSection></HomeGridSection>
-      <HomeGridSection></HomeGridSection>
+      <HomeGridSection />
+      <HomeGridSection />
+      <HomeGridSection />
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-
-    @media (min-width: 768px) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    }
+  .profile {
+    min-block-size: calc(100svh - var(--header-size));
   }
 
-  .profile {
-    align-self: start;
-    height: calc(100svh - var(--page-top-gap));
+  @media (min-width: 1024px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 
-    @media (min-width: 768px) {
+      @media (height < 560px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .profile {
       position: sticky;
-      inset-block-start: var(--page-top-gap);
+      inset-block-start: var(--header-size);
+      align-self: start;
+    }
+
+    .contents {
+      padding-block-start: var(--page-top-gap);
+      padding-inline: 2.5rem 5rem;
     }
   }
 </style>
