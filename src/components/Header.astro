@@ -6,67 +6,95 @@
     <a href="/">yasako.dev</a>
   </div>
   <nav class="nav">
-    <div class="nav-item">works</div>
-    <div class="nav-item">posts</div>
-    <div class="nav-item">profile</div>
+    <a class="nav-item" href="/#works">
+      works
+    </a>
+    <a class="nav-item" href="/#posts">
+      posts
+    </a>
   </nav>
 </header>
 
 <style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
   a {
+    pointer-events: auto;
     text-decoration-line: none;
   }
 
-  .container {
-    display: flex;
-    block-size: var(--header-size);
-    padding-block: 1rem;
-    padding-inline: 0;
-    justify-content: center;
+  /* サイト名だけを本文の色と合成できるよう、個別に固定する。 */
+  .title,
+  .nav {
     position: fixed;
-    inset-inline: 0;
     inset-block-start: 0;
-    flex-direction: column;
-    gap: 0;
     z-index: 1;
-
-    @media (min-width: 768px) {
-      flex-direction: row;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-inline: 4rem;
-    }
+    display: flex;
+    align-items: center;
+    block-size: var(--header-size);
   }
 
   .title {
+    color: white;
+    mix-blend-mode: difference;
     font-size: min(3rem, 18cqi);
-    text-align: center;
-
-    @supports (text-fit: shrink) {
-      font-size: 3rem;
-      text-fit: shrink;
-    }
   }
 
   .nav {
-    display: flex;
-    justify-content: center;
+    gap: 24px;
   }
 
   .nav-item {
-    cursor: pointer;
-    height: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 16px;
     align-content: center;
-    padding-inline: 1.5rem;
-    min-height: 4rem;
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    background-color: var(--color-background);
+    font-weight: 300;
 
     &:hover {
       background-color: var(--color-foreground);
       color: var(--color-background);
     }
+  }
 
-    @media (min-width: 768px) {
-      padding-inline: 2rem;
+  @media (width < 768px) {
+    .container {
+      --nav-size: 4rem;
+    }
+
+    .title {
+      block-size: calc(var(--header-size) - var(--nav-size));
+    }
+
+    .nav {
+      inset-block-start: calc(var(--header-size) - var(--nav-size) - 1rem);
+      block-size: var(--nav-size);
+    }
+  }
+
+  @media (width >= 768px) {
+    .container {
+      padding-inline: 64px;
+    }
+
+    .title {
+      align-self: start;
+      font-size: min(3rem, 8cqi);
+    }
+
+    .nav {
+      align-self: end;
+      gap: 40px;
+    }
+
+    .nav-item {
+      padding-inline: 20px;
     }
   }
 </style>

@@ -25,6 +25,10 @@ html {
   font-family: var(--font-sans);
   font-weight: 200;
   overscroll-behavior-y: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 ::selection {
