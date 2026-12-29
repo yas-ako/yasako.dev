@@ -1,7 +1,11 @@
 @import "ress/dist/ress.min.css" layer(reset);
 
 @import "@fontsource/mona-sans/latin-200.css";
+@import "@fontsource/mona-sans/latin-300.css";
+@import "@fontsource/mona-sans/latin-400.css";
 @import "@fontsource/ibm-plex-sans-jp/200.css";
+@import "@fontsource/ibm-plex-sans-jp/300.css";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
 
 :root {
   --color-background: #1f2633;

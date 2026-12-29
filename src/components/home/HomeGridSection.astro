@@ -1,10 +1,33 @@
 ---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
 ---
 
-<section>あああ</section>
+<section id={id}>
+  <h2>{title}</h2>
+  <slot />
+</section>
 
 <style>
   section {
     min-block-size: calc(100svh - var(--page-top-gap));
+    padding-block-end: var(--section-offset);
+    scroll-margin-block-start: var(--section-offset);
+
+    &:last-child {
+      min-block-size: calc(100svh - var(--section-offset));
+      padding-block-end: var(--page-top-gap);
+    }
+  }
+
+  h2 {
+    margin-block-end: 1rem;
+    font-size: 3rem;
+    font-weight: inherit;
+    line-height: 1.5;
   }
 </style>
