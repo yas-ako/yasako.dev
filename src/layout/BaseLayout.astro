@@ -6,9 +6,15 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogType = "website", noindex = false } = Astro.props;
+const siteName = "yasako.dev";
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/android-chrome-512x512.png", Astro.site);
 ---
 
 <html lang="ja">
@@ -20,8 +26,23 @@ const { title, description } = Astro.props;
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title ? `${title} | yasako.dev` : "yasako.dev"}</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={pageTitle} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={image.href} />
+        <meta property="og:image:alt" content="yasako のアイコン" />
+        <meta name="twitter:card" content="summary" />
+      </>
+    )}
   </head>
   <body class="container">
     <Header />

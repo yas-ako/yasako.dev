@@ -8,6 +8,7 @@ import { wrapTextLinks } from "./src/plugins/wrapTextLinks.ts";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://yasako.dev",
   integrations: [mdx()],
   markdown: {
     processor: satteri({ hastPlugins: [wrapTextLinks] }),
