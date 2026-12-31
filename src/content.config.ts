@@ -18,7 +18,7 @@ const externalPosts = defineCollection({
   schema: z.object({
     ...postFields,
     url: z.httpUrl(),
-    source: z.string().optional(),
+    source: z.string().min(1),
   }),
 });
 
