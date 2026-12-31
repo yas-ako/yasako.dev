@@ -9,7 +9,9 @@ const { id, title } = Astro.props;
 
 <section id={id}>
   <h2>{title}</h2>
-  <slot />
+  <div class="body">
+    <slot />
+  </div>
 </section>
 
 <style>
@@ -29,5 +31,12 @@ const { id, title } = Astro.props;
     font-size: 3rem;
     font-weight: inherit;
     line-height: 1.5;
+  }
+
+  @media (width < 1024px) {
+    .body {
+      max-inline-size: min(94%, 46rem);
+      margin-inline: auto;
+    }
   }
 </style>

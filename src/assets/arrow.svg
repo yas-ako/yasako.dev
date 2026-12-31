@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 13" clip-path="url(#clip0_0_4)">
+<g id="Arrow 1 (Stroke)">
+<path d="M35 76V80L47 56H45L35 76Z" fill="white"/>
+<path d="M33 0V80L35 76V0L33 0Z" fill="white"/>
+<path d="M33 80H35V76L33 80Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="80" height="80" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,9 +1,13 @@
 ---
+import arrowUrl from "../assets/arrow.svg?url&no-inline";
 import Card from "../components/Card.astro";
 import HomeGridSection from "../components/home/HomeGridSection.astro";
 import HomeProfileAside from "../components/home/HomeProfileAside.astro";
+import { getPosts } from "../data/posts";
 import { works } from "../data/works";
 import BaseLayout from "../layout/BaseLayout.astro";
+
+const latestPosts = (await getPosts()).slice(0, 4);
 ---
 
 <BaseLayout>
@@ -30,7 +34,24 @@ import BaseLayout from "../layout/BaseLayout.astro";
           ))}
         </ul>
       </HomeGridSection>
-      <HomeGridSection id="posts" title="Posts" />
+      {latestPosts.length > 0 && (
+        <HomeGridSection id="posts" title="Posts">
+          <ul class="list">
+            {latestPosts.map(({ id, data }) => (
+              <li>
+                <Card href={`/posts/${id}/`} title={data.title} description={data.description}>
+                  <span>yasako.dev</span>
+                  <time datetime={data.publishedAt}>{data.publishedAt.replaceAll("-", ".")}</time>
+                </Card>
+              </li>
+            ))}
+          </ul>
+          <a class="all-posts" href="/posts/">
+            All posts
+            <img src={arrowUrl} alt="" width="28" height="28" />
+          </a>
+        </HomeGridSection>
+      )}
     </div>
   </div>
 </BaseLayout>
@@ -52,10 +73,21 @@ import BaseLayout from "../layout/BaseLayout.astro";
     display: grid;
     gap: 2.5rem;
     list-style: none;
+  }
 
-    @media (width < 1024px) {
-      max-inline-size: min(94%, 46rem);
-      margin-inline: auto;
+  .all-posts {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    margin-block-start: 1.5rem;
+    margin-inline-start: auto;
+    font-weight: 300;
+    scroll-margin-block-start: var(--header-size);
+
+    img {
+      rotate: -90deg;
     }
   }
 

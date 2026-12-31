@@ -1,0 +1,87 @@
+{
+  "$schema": "../../.astro/collections/externalPosts.schema.json",
+  "trap-jp-3066": {
+    "title": "【プロジェクションマッピング】 Campus→Canvas #03 を開催しました！【10/29•30】",
+    "publishedAt": "2026-12-11",
+    "description": "2026年10月29日(木),30日(金)にTaki Plazaの図書館側壁面にて、プロジェクションマッピングイベント Campus→Canvas #03 を開催しました！",
+    "url": "https://trap.jp/post/3066/",
+    "source": "traPブログ"
+  },
+  "trap-jp-3046": {
+    "title": "【プロジェクションマッピング】Campus→Canvas #03を開催します！【10/29•30】",
+    "publishedAt": "2026-10-10",
+    "description": "秋気肌に染み、冴え渡る夜空に光の軌跡が映える時節を迎えました。",
+    "url": "https://trap.jp/post/3046/",
+    "source": "traPブログ"
+  },
+  "trap-jp-3018": {
+    "title": "1-Monthon参加記 部内講習会向けサービス「stoQ」",
+    "publishedAt": "2026-09-17",
+    "description": "この記事は夏のブログリレー21日目に投稿された @quarantineeeeeeeeeeによる 講習会をシステム化するサービスを作ろうとした【ハッカソン反省】 の続きです。",
+    "url": "https://trap.jp/post/3018/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2991": {
+    "title": "春ハッカソン参加記「以線伝心」",
+    "publishedAt": "2026-08-31",
+    "description": "今回の春ハッカソンでは、「以線伝心」というゲームを作りました。",
+    "url": "https://trap.jp/post/2991/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2944": {
+    "title": "traP は Go Conference 2026 に協賛します！",
+    "publishedAt": "2026-08-07",
+    "description": "本記事はジョブボードに掲載する広告の代わりとして掲載しているものです！",
+    "url": "https://trap.jp/post/2944/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2937": {
+    "title": "【2026年度】 Git講習会を開催しました！",
+    "publishedAt": "2026-06-03",
+    "description": "さて、今年もGit講習会の時期がやってまいりました。",
+    "url": "https://trap.jp/post/2937/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2893": {
+    "title": "プロジェクションマッピングイベント Campus→Canvas #02 を開催しました！",
+    "publishedAt": "2026-04-29",
+    "description": "2026年4月24日(金)にTaki Plazaの図書館側壁面にて、プロジェクションマッピングイベント Campus→Canvas #02 を開催しました！",
+    "url": "https://trap.jp/post/2893/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2857": {
+    "title": "【4月23日】プロジェクションマッピングイベント Campus→Canvas #02 を開催します！",
+    "publishedAt": "2026-03-28",
+    "description": "【重要：開催日時変更のお知らせ】4月23日(木)に予定しておりました本イベントは、雨天のため予備日である「4月24日(金)」に延期して開催いたします。",
+    "url": "https://trap.jp/post/2857/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2802": {
+    "title": "プロジェクションマッピングイベント Campus→Canvas #01 を開催しました！",
+    "publishedAt": "2026-01-23",
+    "description": "2026年1月15日(木)にTaki Plazaの図書館側壁面にて、プロジェクションマッピングイベント Campus→Canvas #01 を開催しました！",
+    "url": "https://trap.jp/post/2802/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2776": {
+    "title": "【1月15日】プロジェクションマッピングイベント Campus→Canvas #01 を開催します！",
+    "publishedAt": "2026-01-06",
+    "description": "2026年1月15日(木) 18時00分からTaki Plazaの図書館側壁面にて、プロジェクションマッピングイベント Campus→Canvas #01 を開催します！",
+    "url": "https://trap.jp/post/2776/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2721": {
+    "title": "traPavilion CTFコンテスト開催記",
+    "publishedAt": "2025-11-18",
+    "description": "こんにちは、25Bのくあらんてぃんです。10/13に開催されたtraPの10周年イベント「traPavilion」において、CTF班展示としてCTFコンテストを開催しました。",
+    "url": "https://trap.jp/post/2721/",
+    "source": "traPブログ"
+  },
+  "trap-jp-2706": {
+    "title": "stamPedia 【1-Monthon 参加記 11班】",
+    "publishedAt": "2025-11-16",
+    "description": "こんにちは！ 25年度1-Monthonの11班です。",
+    "url": "https://trap.jp/post/2706/",
+    "source": "traPブログ"
+  }
+}
