@@ -1,0 +1,71 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import AllPostsLink from "../../components/AllPostsLink.astro";
+import TableOfContents from "../../components/posts/TableOfContents.astro";
+import BaseLayout from "../../layout/BaseLayout.astro";
+
+import "../../styles/prose.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { title, description, publishedAt } = post.data;
+const { Content, headings } = await render(post);
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <time datetime={publishedAt}>{publishedAt.replaceAll("-", ".")}</time>
+    </header>
+    <TableOfContents headings={headings} />
+    <div class="prose">
+      <Content />
+    </div>
+    <AllPostsLink />
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    inline-size: min(40rem, 100% - 2.5rem);
+    margin-inline: auto;
+    padding-block: var(--page-top-gap);
+    overflow-wrap: anywhere;
+  }
+
+  header {
+    margin-block-end: 2rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  time {
+    display: block;
+    margin-block-start: 0.5rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .prose {
+    margin-block: 2rem var(--page-top-gap);
+  }
+</style>

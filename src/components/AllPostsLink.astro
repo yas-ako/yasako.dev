@@ -1,0 +1,25 @@
+---
+import arrowUrl from "../assets/arrow.svg?url&no-inline";
+---
+
+<a href="/posts/">
+  All posts
+  <img src={arrowUrl} alt="" width="28" height="28" />
+</a>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    margin-inline-start: auto;
+    font-weight: 300;
+    scroll-margin-block-start: var(--header-size);
+  }
+
+  img {
+    rotate: -90deg;
+  }
+</style>

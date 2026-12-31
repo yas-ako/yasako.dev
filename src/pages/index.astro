@@ -1,8 +1,9 @@
 ---
-import arrowUrl from "../assets/arrow.svg?url&no-inline";
+import AllPostsLink from "../components/AllPostsLink.astro";
 import Card from "../components/Card.astro";
 import HomeGridSection from "../components/home/HomeGridSection.astro";
 import HomeProfileAside from "../components/home/HomeProfileAside.astro";
+import PostList from "../components/posts/PostList.astro";
 import { getPosts } from "../data/posts";
 import { works } from "../data/works";
 import BaseLayout from "../layout/BaseLayout.astro";
@@ -36,20 +37,10 @@ const latestPosts = (await getPosts()).slice(0, 4);
       </HomeGridSection>
       {latestPosts.length > 0 && (
         <HomeGridSection id="posts" title="Posts">
-          <ul class="list">
-            {latestPosts.map(({ id, data }) => (
-              <li>
-                <Card href={`/posts/${id}/`} title={data.title} description={data.description}>
-                  <span>yasako.dev</span>
-                  <time datetime={data.publishedAt}>{data.publishedAt.replaceAll("-", ".")}</time>
-                </Card>
-              </li>
-            ))}
-          </ul>
-          <a class="all-posts" href="/posts/">
-            All posts
-            <img src={arrowUrl} alt="" width="28" height="28" />
-          </a>
+          <div class="posts">
+            <PostList posts={latestPosts} headingTag="h3" />
+          </div>
+          <AllPostsLink />
         </HomeGridSection>
       )}
     </div>
@@ -75,20 +66,8 @@ const latestPosts = (await getPosts()).slice(0, 4);
     list-style: none;
   }
 
-  .all-posts {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    inline-size: fit-content;
-    min-block-size: 2.75rem;
-    margin-block-start: 1.5rem;
-    margin-inline-start: auto;
-    font-weight: 300;
-    scroll-margin-block-start: var(--header-size);
-
-    img {
-      rotate: -90deg;
-    }
+  .posts {
+    margin-block-end: 1.5rem;
   }
 
   @media (min-width: 1024px) {

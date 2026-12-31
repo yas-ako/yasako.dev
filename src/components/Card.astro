@@ -6,11 +6,12 @@ interface Props {
   href: string;
   title: string;
   description: string;
+  headingTag?: "h2" | "h3";
   thumbnail?: ImageMetadata;
   target?: "_blank";
 }
 
-const { href, title, description, thumbnail, target } = Astro.props;
+const { href, title, description, headingTag: Heading = "h3", thumbnail, target } = Astro.props;
 ---
 
 <div class="container">
@@ -20,7 +21,7 @@ const { href, title, description, thumbnail, target } = Astro.props;
       <div class="meta">
         <slot />
       </div>
-      <h3>{title}</h3>
+      <Heading class="title">{title}</Heading>
       <p>{description}</p>
     </div>
   </a>
@@ -69,7 +70,7 @@ const { href, title, description, thumbnail, target } = Astro.props;
     line-height: 1.43;
   }
 
-  h3 {
+  .title {
     font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.4;

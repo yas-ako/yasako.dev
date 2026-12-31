@@ -1,0 +1,40 @@
+---
+import type { Post } from "../../data/posts";
+import Card from "../Card.astro";
+
+interface Props {
+  posts: Post[];
+  headingTag: "h2" | "h3";
+}
+
+const { posts, headingTag } = Astro.props;
+---
+
+<ul>
+  {posts.map(({ id, collection, data }) => {
+    const external = collection === "externalPosts" ? data : undefined;
+
+    return (
+      <li>
+        <Card
+          href={external?.url ?? `/posts/${id}/`}
+          target={external ? "_blank" : undefined}
+          title={data.title}
+          description={data.description}
+          headingTag={headingTag}
+        >
+          <span>{external?.source ?? "yasako.dev"}</span>
+          <time datetime={data.publishedAt}>{data.publishedAt.replaceAll("-", ".")}</time>
+        </Card>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 2.5rem;
+    list-style: none;
+  }
+</style>

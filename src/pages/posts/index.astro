@@ -1,0 +1,39 @@
+---
+import PostList from "../../components/posts/PostList.astro";
+import { getPosts } from "../../data/posts";
+import BaseLayout from "../../layout/BaseLayout.astro";
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Posts">
+  <div class="posts">
+    <h1>Posts</h1>
+    <div class="list">
+      <PostList posts={posts} headingTag="h2" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    --max-width: 46rem;
+
+    padding-block: min(var(--page-top-gap), 8svh) var(--page-top-gap);
+    padding-inline: 1.25rem;
+  }
+
+  h1 {
+    max-inline-size: var(--max-width);
+    margin-inline: auto;
+    margin-block-end: 1rem;
+    font-size: 3rem;
+    font-weight: inherit;
+    line-height: 1.5;
+  }
+
+  .list {
+    max-inline-size: min(94%, var(--max-width));
+    margin-inline: auto;
+  }
+</style>
