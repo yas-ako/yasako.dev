@@ -1,0 +1,41 @@
+---
+import arrowUrl from "../assets/arrow.svg?url&no-inline";
+
+interface Props {
+  href: string;
+  back?: boolean;
+}
+
+const { href, back = false } = Astro.props;
+---
+
+<a href={href} class:list={{ back }}>
+  <slot />
+  <img src={arrowUrl} alt="" width="28" height="28" />
+</a>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    margin-inline-start: auto;
+    font-weight: 300;
+    scroll-margin-block-start: var(--header-size);
+  }
+
+  img {
+    rotate: -90deg;
+  }
+
+  .back {
+    flex-direction: row-reverse;
+    margin-inline: auto;
+
+    img {
+      rotate: 90deg;
+    }
+  }
+</style>
