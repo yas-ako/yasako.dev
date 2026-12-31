@@ -1,19 +1,39 @@
 ---
-import { getCollection } from "astro:content";
+import PostList from "../../components/posts/PostList.astro";
+import { getPosts } from "../../data/posts";
+import BaseLayout from "../../layout/BaseLayout.astro";
 
-import ArticleItem from "../../components/ArticleItem.astro";
-import Layout from "../../layouts/Layout.astro";
-
-const posts = (await getCollection("posts")).sort(
-  (a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf(),
-);
+const posts = await getPosts();
 ---
 
-<Layout>
-  <main class="mx-auto py-8">
-    <h1 class="text-2xl font-bold mb-8">記事の一覧</h1>
-    <ul class="space-y-4">
-      {posts.map((post) => <ArticleItem post={post} />)}
-    </ul>
-  </main>
-</Layout>
+<BaseLayout title="Posts">
+  <div class="posts">
+    <h1>Posts</h1>
+    <div class="list">
+      <PostList posts={posts} headingTag="h2" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    --max-width: 46rem;
+
+    padding-block: min(var(--page-top-gap), 8svh) var(--page-top-gap);
+    padding-inline: 1.25rem;
+  }
+
+  h1 {
+    max-inline-size: var(--max-width);
+    margin-inline: auto;
+    margin-block-end: 1rem;
+    font-size: 3rem;
+    font-weight: inherit;
+    line-height: 1.5;
+  }
+
+  .list {
+    max-inline-size: min(94%, var(--max-width));
+    margin-inline: auto;
+  }
+</style>

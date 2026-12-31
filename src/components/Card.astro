@@ -1,0 +1,106 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  headingTag?: "h2" | "h3";
+  thumbnail?: ImageMetadata;
+  target?: "_blank";
+}
+
+const { href, title, description, headingTag: Heading = "h3", thumbnail, target } = Astro.props;
+---
+
+<div class="container">
+  <a class="card" href={href} target={target}>
+    {thumbnail && <Image class="thumbnail" src={thumbnail} alt="" width={960} />}
+    <div class="content" data-wipe>
+      <div class="body">
+        <div class="meta">
+          <slot />
+        </div>
+        <Heading class="title">{title}</Heading>
+        <p>{description}</p>
+      </div>
+    </div>
+  </a>
+</div>
+
+<style>
+  .container {
+    container-type: inline-size;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    font-weight: 300;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    scroll-margin-block-start: var(--header-size);
+
+    &:hover,
+    &:focus-visible {
+      border-color: color-mix(in srgb, currentColor 70%, transparent);
+    }
+  }
+
+  .thumbnail {
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+
+  .content {
+    --wipe-duration: 300ms;
+
+    display: grid;
+    flex: 1;
+  }
+
+  .body {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    line-height: 1.53;
+  }
+
+  @container (width >= 35rem) {
+    .card {
+      flex-direction: row;
+    }
+
+    .thumbnail {
+      inline-size: min(40%, 19rem);
+      object-position: left center;
+    }
+
+    .body {
+      padding: 1.125rem 1.25rem 1.25rem;
+    }
+  }
+</style>

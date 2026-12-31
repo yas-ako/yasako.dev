@@ -1,38 +1,71 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
+import AllPostsLink from "../../components/AllPostsLink.astro";
 import TableOfContents from "../../components/posts/TableOfContents.astro";
-import Layout from "../../layouts/Layout.astro";
+import BaseLayout from "../../layout/BaseLayout.astro";
+
+import "../../styles/prose.css";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: post,
+    props: { post },
   }));
 }
 
-const post = Astro.props;
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { title, description, publishedAt } = post.data;
 const { Content, headings } = await render(post);
 ---
 
-<Layout>
-  <section class="py-8">
-    <h1 class="mb-4 text-4xl font-bold text-center">{post.data.title}</h1>
-    <div class="mb-8 text-center">
-      <time datetime={post.data.createdAt.toISOString()} class="text-gray-500">
-        {
-          post.data.createdAt.toLocaleDateString("ja-JP", {
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-          })
-        }
-      </time>
-    </div>
+<BaseLayout title={title} description={description} ogType="article">
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <time datetime={publishedAt}>{publishedAt.replaceAll("-", ".")}</time>
+    </header>
     <TableOfContents headings={headings} />
-    <article class="prose mx-auto prose-h2:border-b-2 prose-h2:border-gray-100 prose-h2:pb-1 prose-blockquote:not-italic  prose-no-quotes prose-a:text-blue-600">
+    <div class="prose">
       <Content />
-    </article>
-  </section>
-</Layout>
+    </div>
+    <AllPostsLink />
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    inline-size: min(40rem, 100% - 2.5rem);
+    margin-inline: auto;
+    padding-block: var(--page-top-gap);
+    overflow-wrap: anywhere;
+  }
+
+  header {
+    margin-block-end: 2rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  time {
+    display: block;
+    margin-block-start: 0.5rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .prose {
+    margin-block: 2rem var(--page-top-gap);
+  }
+</style>

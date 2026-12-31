@@ -1,39 +1,94 @@
 ---
-import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
+import AllPostsLink from "../components/AllPostsLink.astro";
+import Card from "../components/Card.astro";
+import HomeGridSection from "../components/home/HomeGridSection.astro";
+import HomeProfileAside from "../components/home/HomeProfileAside.astro";
+import PostList from "../components/posts/PostList.astro";
+import { getPosts } from "../data/posts";
+import { works } from "../data/works";
+import BaseLayout from "../layout/BaseLayout.astro";
 
-import yasakoIcon from "../assets/icon.jpg";
-import ArticleItem from "../components/ArticleItem.astro";
-import Layout from "../layouts/Layout.astro";
-
-
-const posts = (await getCollection("posts"))
-  .sort((a, b) => b.data.createdAt.valueOf() - a.data.createdAt.valueOf())
-  .slice(0, 3);
+const latestPosts = (await getPosts()).slice(0, 4);
 ---
 
-<Layout>
-  <main class="py-8">
-    <section class="mb-12 flex items-center justify-center gap-8 text-center">
-      <Image src={yasakoIcon} alt="" width={100} height={100} class="rounded-full"
-      />
-      
-      <div>
-        <h1 class="text-4xl font-bold">Yasako</h1>
-      </div>
-    </section>
+<BaseLayout>
+  <div class="layout">
+    <div class="profile">
+      <HomeProfileAside />
+    </div>
+    <div class="contents">
+      <HomeGridSection id="works" title="Works">
+        <ul class="list">
+          {works.map((work) => (
+            <li>
+              <Card
+                href={work.url}
+                title={work.title}
+                description={work.description}
+                thumbnail={work.thumbnail}
+                target="_blank"
+              >
+                <span>{work.category}</span>
+                <span>{work.period}</span>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </HomeGridSection>
+      {latestPosts.length > 0 && (
+        <HomeGridSection id="posts" title="Posts">
+          <div class="posts">
+            <PostList posts={latestPosts} headingTag="h3" />
+          </div>
+          <AllPostsLink />
+        </HomeGridSection>
+      )}
+    </div>
+  </div>
+</BaseLayout>
 
-    <section class="mb-12">
-      <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold">投稿</h2>
-        <a href="/posts" class="text-blue-600 hover:underline">
-          投稿の一覧 →
-        </a>
-      </div>
+<style>
+  .profile {
+    min-block-size: calc(100svh - var(--header-size));
+  }
 
-      <ul class="space-y-4">
-        {posts.map((post) => <ArticleItem post={post} />)}
-      </ul>
-    </section>
-  </main>
-</Layout>
+  .contents {
+    /* アンカー移動後に直前の内容が透明なヘッダーの背後に残らないようにする。 */
+    --section-offset: calc(var(--header-size) + var(--page-top-gap));
+
+    padding-block-start: var(--section-offset);
+    padding-inline: 1.25rem;
+  }
+
+  .list {
+    display: grid;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .posts {
+    margin-block-end: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+
+      @media (height < 560px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .profile {
+      position: sticky;
+      inset-block-start: var(--header-size);
+      align-self: start;
+    }
+
+    .contents {
+      padding-block-start: var(--page-top-gap);
+      padding-inline: 2.5rem 5rem;
+    }
+  }
+</style>

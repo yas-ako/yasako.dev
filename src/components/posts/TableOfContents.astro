@@ -6,41 +6,53 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-
-const filteredHeadings = headings.filter((heading) => heading.depth <= 2);
+const items = headings.filter(({ depth }) => depth === 2);
 ---
 
-{
-  filteredHeadings.length > 0 && (
-    <nav class="relative my-8 p-4 border border-gray-200 max-w-xs mx-auto">
-      <ul class="toc space-y-2">
-        {filteredHeadings.map((heading) => (
-          <li
-            class="text-sm text-gray-600 hover:text-blue-600 transition-colors list-disc"
-            style={{ marginLeft: `${(heading.depth - 1) * 1}rem` }}
-          >
-            <a href={`#${heading.slug}`} class="block">
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
-
+{items.length > 0 && (
+  <nav aria-label="目次">
+    <p>目次</p>
+    <ul>
+      {items.map(({ slug, text }) => (
+        <li>
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
 
 <style>
-.toc::after{
-  display: block;
-  color:var(--color-gray-600);
-  content : "目次";
-  position: absolute;
-  top: -0.75rem;
-  font-size: var(--text-xs);
-  left: 50%;
-  transform: translateX(-50%);
-  background: white;
-  padding-inline: 1rem;
-}
+  nav {
+    padding: 1.25rem;
+    border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+    line-height: 1.5;
+  }
+
+  p {
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  ul {
+    margin-block-start: 0.5rem;
+    padding-inline-start: 1.625em;
+    line-height: 1.75;
+  }
+
+  a {
+    display: block;
+    /* 丸印もリンクの範囲に含める。 */
+    position: relative;
+    margin-inline-start: -1.625em;
+    padding-inline-start: 2em;
+    padding-block: 0.25rem;
+    font-weight: 300;
+    text-decoration-line: none;
+    scroll-margin-block-start: var(--header-size);
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
 </style>

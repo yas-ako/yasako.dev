@@ -1,13 +1,51 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import "ress/dist/ress.min.css" layer(reset);
 
-@theme {
-  --font-sans: "Zen Kaku Gothic New", sans-serif;
+@import "@fontsource/mona-sans/latin-200.css";
+@import "@fontsource/mona-sans/latin-300.css";
+@import "@fontsource/mona-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans-jp/200.css";
+@import "@fontsource/ibm-plex-sans-jp/300.css";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "./wipe.css";
+
+:root {
+  --color-background: #1f2633;
+  --color-foreground: #eeeeee;
+  --color-accent: #8fc9ff;
+  --font-sans: "Mona Sans", "IBM Plex Sans JP", sans-serif;
+  --page-top-gap: 3rem;
 }
 
-@layer utilities {
-  .prose-no-quotes blockquote p::before,
-  .prose-no-quotes blockquote p::after {
-    content: none;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-weight: 200;
+  overscroll-behavior-y: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
   }
+}
+
+::selection {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 1px;
+}
+
+a:not([data-wipe]):hover {
+  text-decoration-thickness: 2px;
 }
