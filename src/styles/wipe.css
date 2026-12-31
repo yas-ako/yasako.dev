@@ -1,0 +1,78 @@
+@property --wipe-start {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --wipe-end {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+/* data-wipe を背景に、その直下の同じ幅の要素を文字の描画に使う。 */
+@media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  /* カードは画像の上でも本文だけを反転する。 */
+  a[data-wipe]:hover,
+  a:hover > [data-wipe] {
+    text-decoration-line: none;
+
+    &::selection,
+    & ::selection {
+      background-color: var(--color-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      background-color: var(--color-foreground);
+      color: var(--color-background);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+      [data-wipe] {
+        --wipe-start: 100%;
+        --wipe-end: 0%;
+
+        background-image: linear-gradient(
+          to right,
+          transparent var(--wipe-start),
+          var(--color-foreground) var(--wipe-start) var(--wipe-end),
+          transparent var(--wipe-end)
+        );
+        /* 解除時は左端を右へ動かし、反転領域が消えてから右端を戻す。 */
+        transition:
+          --wipe-start var(--wipe-duration, 180ms) ease-in-out,
+          --wipe-end 0s var(--wipe-duration, 180ms);
+
+        > * {
+          background-image: linear-gradient(
+            to right,
+            currentColor var(--wipe-start),
+            var(--color-background) var(--wipe-start) var(--wipe-end),
+            currentColor var(--wipe-end)
+          );
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        & ::selection {
+          -webkit-text-fill-color: var(--color-background);
+        }
+      }
+
+      a[data-wipe],
+      a[data-wipe] > span {
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+
+      a[data-wipe]:hover,
+      a:hover > [data-wipe] {
+        --wipe-start: 0%;
+        --wipe-end: 100%;
+        transition: --wipe-end var(--wipe-duration, 180ms) ease-in-out;
+      }
+    }
+  }
+}

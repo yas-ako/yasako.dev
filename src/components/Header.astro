@@ -6,11 +6,11 @@
     <a href="/">yasako.dev</a>
   </div>
   <nav class="nav">
-    <a class="nav-item" href="/#works">
-      works
+    <a class="nav-item" href="/#works" data-wipe>
+      <span>works</span>
     </a>
-    <a class="nav-item" href="/posts/">
-      posts
+    <a class="nav-item" href="/posts/" data-wipe>
+      <span>posts</span>
     </a>
   </nav>
 </header>
@@ -50,16 +50,17 @@
   }
 
   .nav-item {
+    --wipe-duration: 200ms;
+
+    display: grid;
     min-block-size: 2.75rem;
-    padding-inline: 16px;
-    align-content: center;
     border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
     background-color: var(--color-background);
     font-weight: 300;
 
-    &:hover {
-      background-color: var(--color-foreground);
-      color: var(--color-background);
+    span {
+      padding-inline: 16px;
+      align-content: center;
     }
   }
 
@@ -93,7 +94,7 @@
       gap: 40px;
     }
 
-    .nav-item {
+    .nav-item span {
       padding-inline: 20px;
     }
   }

@@ -6,6 +6,7 @@
 @import "@fontsource/ibm-plex-sans-jp/200.css";
 @import "@fontsource/ibm-plex-sans-jp/300.css";
 @import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "./wipe.css";
 
 :root {
   --color-background: #1f2633;
@@ -45,6 +46,6 @@ a {
   text-underline-offset: 1px;
 }
 
-a:any-link:hover {
+a:not([data-wipe]):hover {
   text-decoration-thickness: 2px;
 }

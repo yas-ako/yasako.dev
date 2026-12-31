@@ -17,12 +17,14 @@ const { href, title, description, headingTag: Heading = "h3", thumbnail, target 
 <div class="container">
   <a class="card" href={href} target={target}>
     {thumbnail && <Image class="thumbnail" src={thumbnail} alt="" width={960} />}
-    <div class="content">
-      <div class="meta">
-        <slot />
+    <div class="content" data-wipe>
+      <div class="body">
+        <div class="meta">
+          <slot />
+        </div>
+        <Heading class="title">{title}</Heading>
+        <p>{description}</p>
       </div>
-      <Heading class="title">{title}</Heading>
-      <p>{description}</p>
     </div>
   </a>
 </div>
@@ -54,9 +56,15 @@ const { href, title, description, headingTag: Heading = "h3", thumbnail, target 
   }
 
   .content {
+    --wipe-duration: 300ms;
+
+    display: grid;
+    flex: 1;
+  }
+
+  .body {
     display: grid;
     align-content: start;
-    flex: 1;
     gap: 0.5rem;
     padding: 0.75rem 1rem 1rem;
   }
@@ -91,7 +99,7 @@ const { href, title, description, headingTag: Heading = "h3", thumbnail, target 
       object-position: left center;
     }
 
-    .content {
+    .body {
       padding: 1.125rem 1.25rem 1.25rem;
     }
   }
